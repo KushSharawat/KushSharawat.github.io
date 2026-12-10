@@ -157,7 +157,7 @@ footer{position:relative;z-index:5;padding:30px 0 40px;color:var(--soft);font-si
   </div>
   <div class="services glass">
     <div class="svc"><b>#01</b><span>Data Analysis</span><small>Cleaning, EDA, statistical testing</small></div>
-    <div class="svc"><b>#02</b><span>Machine Learning</span><small>Classification, model evaluation</small></div>
+    <div class="svc"><b>#02</b><span>Machine Learning</span><small>Classification, forecasting, evaluation</small></div>
     <div class="svc"><b>#03</b><span>Dashboards</span><small>KPIs and interactive reporting</small></div>
     <div class="svc"><b>#04</b><span>Computer Vision</span><small>Object detection with YOLOv8</small></div>
   </div>
@@ -166,7 +166,7 @@ footer{position:relative;z-index:5;padding:30px 0 40px;color:var(--soft);font-si
 <section class="strip">
   <div class="wrap">
     <p>Tools I build with</p>
-    <ul class="tools"><li>Python</li><li>SQL Server</li><li>scikit-learn</li><li>pandas</li><li>React</li><li>YOLOv8</li></ul>
+    <ul class="tools"><li>Python</li><li>SQL Server</li><li>scikit-learn</li><li>pandas</li><li>statsmodels</li><li>React</li><li>YOLOv8</li></ul>
   </div>
 </section>
 
@@ -183,8 +183,8 @@ footer{position:relative;z-index:5;padding:30px 0 40px;color:var(--soft);font-si
       <p class="lead-big">I'm a <em>data science and AI student who cares about results people can use</em>: models that explain themselves, dashboards that answer real questions, and clean data underneath both.</p>
     </div>
     <div class="stats">
-      <div class="stat"><div class="num">6</div><div class="lbl">Projects built and published</div><hr></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">Live apps you can try in the browser</div><hr></div>
+      <div class="stat"><div class="num">7</div><div class="lbl">Projects built and published</div><hr></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Live apps you can try in the browser</div><hr></div>
       <div class="stat"><div class="num">0.97</div><div class="lbl">Best ROC-AUC (heart disease model)</div><hr></div>
       <div class="stat"><div class="num">8,300+</div><div class="lbl">Retail records cleaned in one pipeline</div><hr></div>
     </div>
@@ -218,7 +218,7 @@ footer{position:relative;z-index:5;padding:30px 0 40px;color:var(--soft);font-si
     <div class="card glass">
       <h3>Skills</h3>
       <ul class="chips"><li>Python</li><li>SQL (T-SQL)</li><li>R</li><li>JavaScript</li><li>C#</li><li>HTML/CSS</li></ul>
-      <ul class="chips"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>Recharts</li></ul>
+      <ul class="chips"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>statsmodels</li><li>Matplotlib</li><li>Seaborn</li><li>Recharts</li></ul>
       <ul class="chips"><li>SQL Server (SSMS)</li><li>Jupyter</li><li>Git and GitHub</li><li>Excel (pivot tables, XLOOKUP)</li><li>React</li><li>ASP.NET</li></ul>
     </div>
     <div class="card glass edu">
@@ -293,6 +293,7 @@ build();onScroll();if(!still)loop();
 
 /* projects */
 const P=[
+{t:'NHS Medicine Demand Forecast',tech:'Python, pandas, statsmodels, JavaScript',d:'Forecasts England\'s monthly prescription demand for six winter-sensitive medicines from five years of NHS data. Compared Holt-Winters with a seasonal baseline on a held-back year and flagged the months that need extra stock.',m:['60 months of NHS data','2–8% forecast error','6-month forecast'],gh:'https://github.com/KushSharawat/nhs-medicine-demand-forecast',live:'https://kushsharawat.github.io/nhs-medicine-demand-forecast/',art:'fcst'},
  {t:'Heart Disease Prediction',tech:'Python, scikit-learn, JavaScript',d:'Compared five models on the UCI dataset (303 patients). The best, Logistic Regression, now runs as a live risk predictor that explains which measurements drive each result.',m:['0.97 ROC-AUC','93% recall','88.5% accuracy'],gh:'https://github.com/KushSharawat/heart-disease-prediction',live:'https://kushsharawat.github.io/heart-disease-prediction/',art:'pulse'},
  {t:'Customer Churn Prediction App',tech:'Python, scikit-learn, pandas, React',d:'Compared Logistic Regression, Random Forest and Gradient Boosting on 7,000 simulated customers, then rebuilt the model in JavaScript for a live, explainable predictor.',m:['0.83 ROC-AUC','72% recall'],gh:'https://github.com/KushSharawat/churn-prediction-app',live:'https://kushsharawat.github.io/churn-prediction-app/',art:'bars'},
  {t:'UK Retail Sales Dashboard',tech:'Python, pandas, React, Recharts',d:'Cleaned 8,300+ records, then built filterable KPIs. Electronics drives about two-thirds of £2.4M revenue, peaking in November and December.',m:['8,300+ records','£2.4M revenue analysed'],gh:'https://github.com/KushSharawat/retail-sales-dashboard',live:'https://kushsharawat.github.io/retail-sales-dashboard/',art:'line'},
@@ -302,6 +303,7 @@ const P=[
 ];
 const glow='<defs><radialGradient id="gl" cx="70%" cy="40%" r="80%"><stop offset="0" stop-color="#14804a" stop-opacity=".5"/><stop offset=".6" stop-color="#0b3d26" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="url(#gl)"/>';
 const art={
+fcst:()=>'<rect x="220" y="20" width="90" height="160" fill="rgba(63,191,127,.12)"/><polygon points="220,100 250,58 280,48 300,92 300,128 280,98 250,106" fill="rgba(63,191,127,.3)"/><polyline points="20,140 50,120 70,70 90,130 120,135 150,95 175,125 200,120 220,100" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polyline points="220,100 250,82 280,72 300,110" fill="none" stroke="#3fbf7f" stroke-width="3" stroke-dasharray="7 5"/><circle cx="280" cy="72" r="6" fill="#3fbf7f"/>',
  bars:()=>[.42,.62,.83].map((v,i)=>`<rect x="${70+i*70}" y="${170-v*140}" width="44" height="${v*140}" rx="6" fill="${i==2?'#3fbf7f':'rgba(255,255,255,.75)'}"/>`).join('')+'<line x1="50" y1="170" x2="280" y2="170" stroke="#fff" stroke-opacity=".4"/>',
  pulse:()=>'<polyline points="20,110 90,110 110,70 130,150 150,40 170,130 190,110 300,110" fill="none" stroke="#3fbf7f" stroke-width="4" stroke-linejoin="round"/><path d="M160 60c-14-22-50-8-38 18l38 34 38-34c12-26-24-40-38-18z" fill="rgba(255,255,255,.12)"/>',
  line:()=>'<polyline points="20,160 60,140 100,148 140,120 180,126 220,96 250,60 270,40 300,80" fill="none" stroke="#fff" stroke-width="3"/><circle cx="270" cy="40" r="6" fill="#3fbf7f"/>',
